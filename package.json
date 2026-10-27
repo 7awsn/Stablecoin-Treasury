@@ -1,0 +1,23 @@
+{
+  "name": "stablecoin-treasury",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Institutional treasury infrastructure for stablecoin operations: positions, liquidity, reconciliation and on/off-ramp.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/shared",
+    "packages/backend",
+    "packages/frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w @treasury/shared && npm run build -w @treasury/backend && npm run build -w @treasury/frontend",
+    "test": "npm run test -w @treasury/backend",
+    "dev:backend": "npm run dev -w @treasury/backend",
+    "dev:frontend": "npm run dev -w @treasury/frontend",
+    "db:migrate": "npm run db:migrate -w @treasury/backend",
+    "db:seed": "npm run db:seed -w @treasury/backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
