@@ -1,0 +1,209 @@
+// Local, no-Docker schema. Mirrors schema.prisma but targets SQLite, which
+// has no native enums (enum fields become String, validated at the app edge
+// by Zod + the shared unions). Use for `npm run dev:sqlite`. PostgreSQL
+// (schema.prisma) remains the canonical production schema.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id         String    @id @default(cuid())
+  name       String
+  type       String
+  currency   String
+  normalSide String
+  walletId   String?   @unique
+  wallet     Wallet?   @relation(fields: [walletId], references: [id])
+  postings   Posting[]
+  createdAt  DateTime  @default(now())
+}
+
+model Wallet {
+  id           String             @id @default(cuid())
+  label        String
+  address      String
+  network      String
+  asset        String
+  monitored    Boolean            @default(true)
+  account      Account?
+  snapshots    ExternalSnapshot[]
+  reconLines   ReconLine[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  lastSyncedAt DateTime?
+
+  @@unique([address, network, asset])
+  @@index([network, asset])
+}
+
+model JournalEntry {
+  id          String       @id @default(cuid())
+  reference   String
+  memo        String
+  occurredAt  DateTime
+  createdAt   DateTime     @default(now())
+  postings    Posting[]
+  transaction Transaction?
+}
+
+model Posting {
+  id          String       @id @default(cuid())
+  entry       JournalEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  entryId     String
+  account     Account      @relation(fields: [accountId], references: [id])
+  accountId   String
+  side        String
+  currency    String
+  amountMinor BigInt
+  createdAt   DateTime     @default(now())
+
+  @@index([accountId])
+  @@index([entryId])
+}
+
+model Transaction {
+  id             String        @id @default(cuid())
+  hash           String?
+  asset          String
+  amountMinor    BigInt
+  network        String
+  direction      String
+  fromWalletId   String?
+  toWalletId     String?
+  status         String        @default("pending")
+  occurredAt     DateTime
+  sourceKind     String
+  sourceName     String
+  journalEntry   JournalEntry? @relation(fields: [journalEntryId], references: [id])
+  journalEntryId String?       @unique
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status])
+  @@index([asset])
+  @@index([network])
+  @@index([occurredAt])
+}
+
+model ExternalSnapshot {
+  id           String   @id @default(cuid())
+  wallet       Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  walletId     String
+  asset        String
+  network      String
+  balanceMinor BigInt
+  source       String
+  observedAt   DateTime @default(now())
+
+  @@index([walletId])
+}
+
+model LiquidityPolicy {
+  id                 String   @id @default(cuid())
+  asset              String
+  network            String
+  minimumMinor       BigInt
+  warningBufferMinor BigInt
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([asset, network])
+}
+
+model Alert {
+  id           String   @id @default(cuid())
+  severity     String
+  category     String
+  title        String
+  description  String
+  asset        String?
+  network      String?
+  acknowledged Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([acknowledged])
+  @@index([severity])
+}
+
+model ReconciliationRun {
+  id                   String      @id @default(cuid())
+  startedAt            DateTime    @default(now())
+  finishedAt           DateTime?
+  linesTotal           Int         @default(0)
+  matched              Int         @default(0)
+  divergent            Int         @default(0)
+  unidentified         Int         @default(0)
+  pending              Int         @default(0)
+  duplicate            Int         @default(0)
+  totalAbsDiffMinorUsd BigInt      @default(0)
+  externalSource       String
+  lines                ReconLine[]
+}
+
+model ReconLine {
+  id              String            @id @default(cuid())
+  run             ReconciliationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  runId           String
+  wallet          Wallet?           @relation(fields: [walletId], references: [id])
+  walletId        String?
+  walletLabel     String
+  asset           String
+  network         String
+  internalMinor   BigInt
+  externalMinor   BigInt
+  differenceMinor BigInt
+  status          String
+  note            String?
+  lastSyncedAt    DateTime?
+
+  @@index([runId])
+}
+
+model Conversion {
+  id                     String   @id @default(cuid())
+  status                 String   @default("created")
+  fromCurrency           String
+  toCurrency             String
+  fromAmountMinor        BigInt
+  referenceRate          String
+  spread                 String
+  effectiveRate          String
+  feesMinor              BigInt
+  estimatedReceivedMinor BigInt
+  provider               String
+  rateSource             String
+  rateAsOf               DateTime
+  expiresAt              DateTime
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([status])
+}
+
+model ActivityEvent {
+  id            String   @id @default(cuid())
+  type          String
+  category      String
+  description   String
+  referenceType String?
+  referenceId   String?
+  severity      String   @default("info")
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([category])
+}
+
+model IdempotencyKey {
+  key         String   @id
+  fingerprint String
+  resultJson  String
+  createdAt   DateTime @default(now())
+}

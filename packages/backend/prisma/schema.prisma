@@ -1,0 +1,281 @@
+// Stablecoin Treasury — persistence model.
+//
+// Monetary amounts are stored as BigInt counts of minor units (value ×
+// 10^decimals), never as floats, mirroring the domain's Money value object.
+// Exchange rates and spreads are stored as exact decimal strings.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Network {
+  ethereum
+  polygon
+  arbitrum
+  base
+  tron
+}
+
+enum Currency {
+  USDC
+  USDT
+  USD
+  BRL
+  EUR
+}
+
+enum AccountType {
+  wallet
+  external
+  fee
+  fx
+  clearing
+}
+
+enum PostingSide {
+  debit
+  credit
+}
+
+enum TxStatus {
+  pending
+  processing
+  confirmed
+  failed
+  reversed
+}
+
+enum TxDirection {
+  inflow
+  outflow
+  internal
+}
+
+enum ConversionStatus {
+  created
+  quoted
+  processing
+  completed
+  failed
+}
+
+enum ReconStatus {
+  matched
+  divergent
+  unidentified
+  pending
+  duplicate
+}
+
+enum Severity {
+  info
+  warning
+  critical
+}
+
+/// A ledger account. Wallet accounts are backed by a Wallet row.
+model Account {
+  id         String      @id @default(cuid())
+  name       String
+  type       AccountType
+  currency   Currency
+  normalSide PostingSide
+  walletId   String?     @unique
+  wallet     Wallet?     @relation(fields: [walletId], references: [id])
+  postings   Posting[]
+  createdAt  DateTime    @default(now())
+}
+
+/// A monitored on-chain wallet position (one asset on one network).
+model Wallet {
+  id           String             @id @default(cuid())
+  label        String
+  address      String
+  network      Network
+  asset        Currency
+  monitored    Boolean            @default(true)
+  account      Account?
+  snapshots    ExternalSnapshot[]
+  reconLines   ReconLine[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  lastSyncedAt DateTime?
+
+  @@unique([address, network, asset])
+  @@index([network, asset])
+}
+
+/// A balanced double-entry journal entry (append-only).
+model JournalEntry {
+  id         String        @id @default(cuid())
+  reference  String
+  memo       String
+  occurredAt DateTime
+  createdAt  DateTime      @default(now())
+  postings   Posting[]
+  transaction Transaction?
+}
+
+model Posting {
+  id          String       @id @default(cuid())
+  entry       JournalEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  entryId     String
+  account     Account      @relation(fields: [accountId], references: [id])
+  accountId   String
+  side        PostingSide
+  currency    Currency
+  amountMinor BigInt
+  createdAt   DateTime     @default(now())
+
+  @@index([accountId])
+  @@index([entryId])
+}
+
+/// An observed movement. Backed by a journal entry when it affects balances.
+model Transaction {
+  id             String        @id @default(cuid())
+  hash           String?
+  asset          Currency
+  amountMinor    BigInt
+  network        Network
+  direction      TxDirection
+  fromWalletId   String?
+  toWalletId     String?
+  status         TxStatus      @default(pending)
+  occurredAt     DateTime
+  // Provenance
+  sourceKind     String // real | simulated | derived
+  sourceName     String
+  journalEntry   JournalEntry? @relation(fields: [journalEntryId], references: [id])
+  journalEntryId String?       @unique
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status])
+  @@index([asset])
+  @@index([network])
+  @@index([occurredAt])
+}
+
+/// Balance reported by an external source (chain/provider) at a point in time.
+model ExternalSnapshot {
+  id           String   @id @default(cuid())
+  wallet       Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  walletId     String
+  asset        Currency
+  network      Network
+  balanceMinor BigInt
+  source       String
+  observedAt   DateTime @default(now())
+
+  @@index([walletId])
+}
+
+model LiquidityPolicy {
+  id                 String   @id @default(cuid())
+  asset              Currency
+  network            Network
+  minimumMinor       BigInt
+  warningBufferMinor BigInt
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([asset, network])
+}
+
+model Alert {
+  id           String   @id @default(cuid())
+  severity     Severity
+  category     String
+  title        String
+  description  String
+  asset        Currency?
+  network      Network?
+  acknowledged Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([acknowledged])
+  @@index([severity])
+}
+
+model ReconciliationRun {
+  id                      String      @id @default(cuid())
+  startedAt               DateTime    @default(now())
+  finishedAt              DateTime?
+  linesTotal              Int         @default(0)
+  matched                 Int         @default(0)
+  divergent               Int         @default(0)
+  unidentified            Int         @default(0)
+  pending                 Int         @default(0)
+  duplicate               Int         @default(0)
+  totalAbsDiffMinorUsd    BigInt      @default(0)
+  externalSource          String
+  lines                   ReconLine[]
+}
+
+model ReconLine {
+  id              String      @id @default(cuid())
+  run             ReconciliationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  runId           String
+  wallet          Wallet?     @relation(fields: [walletId], references: [id])
+  walletId        String?
+  walletLabel     String
+  asset           Currency
+  network         Network
+  internalMinor   BigInt
+  externalMinor   BigInt
+  differenceMinor BigInt
+  status          ReconStatus
+  note            String?
+  lastSyncedAt    DateTime?
+
+  @@index([runId])
+}
+
+model Conversion {
+  id                    String           @id @default(cuid())
+  status                ConversionStatus @default(created)
+  fromCurrency          Currency
+  toCurrency            Currency
+  fromAmountMinor       BigInt
+  referenceRate         String
+  spread                String
+  effectiveRate         String
+  feesMinor             BigInt
+  estimatedReceivedMinor BigInt
+  provider              String
+  rateSource            String
+  rateAsOf              DateTime
+  expiresAt             DateTime
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+
+  @@index([status])
+}
+
+model ActivityEvent {
+  id            String   @id @default(cuid())
+  type          String
+  category      String
+  description   String
+  referenceType String?
+  referenceId   String?
+  severity      Severity @default(info)
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([category])
+}
+
+model IdempotencyKey {
+  key         String   @id
+  fingerprint String
+  resultJson  String
+  createdAt   DateTime @default(now())
+}
