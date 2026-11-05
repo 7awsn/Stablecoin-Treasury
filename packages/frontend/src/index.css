@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Restrained Neo-Swiss / Japanese-minimal theme.
+ *
+ * Principle: remove, don't decorate. Clean graphite surfaces, square corners,
+ * hairline structure, generous space, confident type hierarchy. Monospace is
+ * reserved for NUMBERS and small unit captions only — the rest is a quiet
+ * sans. One accent (copper) used sparingly.
+ */
+:root {
+  --bg: #0c0d10;
+  --surface: #121317;
+  --surface-2: #171920;
+  --surface-3: #1f222a;
+  --border: #242730;
+  --border-strong: #363a45;
+
+  --text: #d9d6d1;
+  --text-strong: #f2f0ec;
+  --muted: #8d8c88;
+  --faint: #605f5b;
+
+  --brand: #f77862;
+  --copper: #c38b4c;
+  --navy: #6670d8;
+  --violet: #c7a6d6;
+
+  --positive: #5fb389;
+  --negative: #e0604d;
+  --warning: #d79a3a;
+
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2d35;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3d45;
+}
+
+@layer components {
+  .card,
+  .panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+  }
+  .hairline {
+    @apply border-b border-line;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border border-line bg-surface-2 px-3 py-1.5 text-sm text-ink transition-colors hover:border-line-strong hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-50;
+    border-radius: 0;
+  }
+  .btn-primary {
+    @apply text-ink-strong;
+    border-color: color-mix(in srgb, var(--copper) 55%, var(--border));
+    background-color: color-mix(in srgb, var(--copper) 15%, var(--surface-2));
+  }
+  .btn-primary:hover {
+    border-color: var(--copper);
+    background-color: color-mix(in srgb, var(--copper) 22%, var(--surface-2));
+  }
+
+  .input {
+    @apply border border-line bg-surface-2 px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-copper;
+    border-radius: 0;
+  }
+
+  /* Small tracked caption — the only uppercase element. */
+  .label {
+    @apply text-2xs font-medium uppercase tracking-[0.14em] text-faint;
+  }
+
+  /* Numbered index — mono, quiet. */
+  .idx {
+    @apply font-mono text-2xs tracking-widest text-faint;
+  }
+
+  .t-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .t-th {
+    @apply whitespace-nowrap px-4 py-2.5 text-left text-2xs font-medium uppercase tracking-[0.1em] text-faint;
+  }
+  .t-td {
+    @apply whitespace-nowrap border-t border-line px-4 py-3 text-ink;
+  }
+  .t-row {
+    @apply transition-colors hover:bg-surface-2;
+  }
+}
