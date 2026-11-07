@@ -1,5 +1,5 @@
 /**
- * DefiLlama stablecoins client — circulating supply and its distribution
+ * DefiLlama stablecoins client, circulating supply and its distribution
  * across blockchains. This is the data that most directly supports the
  * product thesis: where does stablecoin liquidity actually live.
  */

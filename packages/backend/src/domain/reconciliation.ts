@@ -8,7 +8,7 @@
  *      settled yet.
  *
  * and classifies every wallet/asset line. The rules are deterministic and
- * unit-tested; this is the module's reason to exist — it is not a decorative
+ * unit-tested; this is the module's reason to exist, it is not a decorative
  * table.
  */
 

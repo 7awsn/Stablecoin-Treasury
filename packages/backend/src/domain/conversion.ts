@@ -4,8 +4,8 @@
  * Produces a fully-itemised quote for converting between a fiat currency and a
  * stablecoin (or vice-versa): a mid-market reference rate, a provider spread,
  * an explicit fee, and the resulting estimated amount received. All amounts
- * are Money; all rates are exact decimal strings. No real funds move — this is
- * the Simulation Layer — but the arithmetic is production-grade.
+ * are Money; all rates are exact decimal strings. No real funds move, this is
+ * the Simulation Layer, but the arithmetic is production-grade.
  */
 
 import type { CurrencyCode, Provenance } from "@treasury/shared";

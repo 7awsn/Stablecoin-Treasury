@@ -3,7 +3,7 @@
  *
  * The ledger is the financial source of truth. Every movement of value is a
  * balanced journal entry: the sum of debits equals the sum of credits, for
- * each currency in the entry. Entries are append-only — once posted they are
+ * each currency in the entry. Entries are append-only, once posted they are
  * never mutated, which is what lets balances be reconstructed and audited.
  *
  * Accounts are single-currency and declare a "normal side": a wallet holding

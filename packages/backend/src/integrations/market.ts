@@ -1,5 +1,5 @@
 /**
- * Market data service — the Real Data Layer's public face.
+ * Market data service, the Real Data Layer's public face.
  *
  * Combines CoinGecko (price / market cap / supply) and DefiLlama (per-chain
  * distribution) into one `MarketDataDTO` per stablecoin. Results are cached;

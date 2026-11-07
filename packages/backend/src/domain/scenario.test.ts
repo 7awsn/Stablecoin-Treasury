@@ -39,7 +39,7 @@ const external: ExternalSnapshot[] = [
   { walletId: "unknown-usdt", asset: "USDT", network: "tron", externalBalance: usdt("25000"), observedAt: now },
 ];
 
-describe("demo scenario — reconciliation", () => {
+describe("demo scenario, reconciliation", () => {
   it("produces one of every outcome", () => {
     const { summary } = reconcile(internal, external);
     expect(summary).toMatchObject({
@@ -57,7 +57,7 @@ describe("demo scenario — reconciliation", () => {
   });
 });
 
-describe("demo scenario — liquidity", () => {
+describe("demo scenario, liquidity", () => {
   const available: LiquidityPositionInput[] = [
     { asset: "USDC", network: "ethereum", available: usdc("300000") },
     { asset: "USDC", network: "polygon", available: usdc("200000") },

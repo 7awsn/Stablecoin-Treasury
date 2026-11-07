@@ -1,4 +1,4 @@
-// Stablecoin Treasury — persistence model.
+// Stablecoin Treasury, persistence model.
 //
 // Monetary amounts are stored as BigInt counts of minor units (value ×
 // 10^decimals), never as floats, mirroring the domain's Money value object.

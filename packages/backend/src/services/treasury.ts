@@ -1,5 +1,5 @@
 /**
- * Treasury service — consolidated position, exposures and time series.
+ * Treasury service, consolidated position, exposures and time series.
  * All cross-asset aggregates are expressed as a USD notional (stablecoins at
  * 1:1) and tagged as derived.
  */

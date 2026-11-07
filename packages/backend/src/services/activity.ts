@@ -1,5 +1,5 @@
 /**
- * Activity log — the audit trail. Every meaningful action appends an event.
+ * Activity log, the audit trail. Every meaningful action appends an event.
  */
 
 import type { Prisma, PrismaClient } from "@prisma/client";

@@ -1,5 +1,5 @@
 /**
- * CoinGecko client — live price, market cap and circulating supply.
+ * CoinGecko client, live price, market cap and circulating supply.
  * Public, key-less tier by default; an optional demo key is used if present.
  */
 

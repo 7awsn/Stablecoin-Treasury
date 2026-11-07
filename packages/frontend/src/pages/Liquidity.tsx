@@ -75,13 +75,13 @@ export function Liquidity() {
                         <td className="t-td">{p.asset}</td>
                         <td className="t-td capitalize">{p.network}</td>
                         <td className="t-td text-right tnum">{formatMoney(p.available, locale)}</td>
-                        <td className="t-td text-right tnum text-muted">{p.minimum ? formatMoney(p.minimum, locale) : "—"}</td>
+                        <td className="t-td text-right tnum text-muted">{p.minimum ? formatMoney(p.minimum, locale) : "-"}</td>
                         <td className="t-td text-right tnum">
                           {p.headroom ? (
                             <span className={Number(p.headroom.amount) < 0 ? "text-negative" : "text-positive"}>
                               {formatMoney(p.headroom, locale)}
                             </span>
-                          ) : "—"}
+                          ) : "-"}
                         </td>
                         <td className="t-td w-32">
                           {p.coverageRatio != null ? (
@@ -98,7 +98,7 @@ export function Liquidity() {
                               </div>
                               <span className="text-xs text-muted tnum">{p.coverageRatio.toFixed(2)}×</span>
                             </div>
-                          ) : "—"}
+                          ) : "-"}
                         </td>
                         <td className="t-td"><StatusBadge status={p.status} label={statusLabel(p.status)} /></td>
                       </tr>

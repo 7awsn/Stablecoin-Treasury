@@ -70,7 +70,7 @@ export function Overview() {
           index="04"
           label={t("overview.pending")}
           value={formatNumber(m.pendingTransactions, locale)}
-          sub={`${t("overview.lastRecon")}: ${m.lastReconciliationAt ? relativeTime(m.lastReconciliationAt, locale) : "—"}`}
+          sub={`${t("overview.lastRecon")}: ${m.lastReconciliationAt ? relativeTime(m.lastReconciliationAt, locale) : "-"}`}
           onClick={() => nav("/transactions")}
         />
       </div>
@@ -200,7 +200,7 @@ export function Overview() {
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-ink-strong">{md.asset}</span>
                   <span className="text-sm text-ink tnum">
-                    {md.priceUsd != null ? `$${md.priceUsd.toFixed(4)}` : "—"}
+                    {md.priceUsd != null ? `$${md.priceUsd.toFixed(4)}` : "-"}
                   </span>
                 </div>
                 <div className="mt-0.5 flex items-center justify-between text-xs text-muted">
@@ -208,7 +208,7 @@ export function Overview() {
                   <span className="tnum">
                     {md.marketCapUsd != null
                       ? formatUsd({ amount: String(md.marketCapUsd), currency: "USD", decimals: 2 }, locale, true)
-                      : "—"}
+                      : "-"}
                   </span>
                 </div>
               </div>

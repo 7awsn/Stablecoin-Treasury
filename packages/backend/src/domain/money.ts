@@ -1,5 +1,5 @@
 /**
- * Money — an immutable, fixed-point monetary value.
+ * Money, an immutable, fixed-point monetary value.
  *
  * Financial integrity rule for this codebase: money is never a JavaScript
  * `number`. Every amount is stored as a `bigint` count of minor units

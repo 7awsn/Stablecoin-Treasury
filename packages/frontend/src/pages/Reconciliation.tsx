@@ -128,7 +128,7 @@ export function Reconciliation() {
                             </span>
                           </td>
                           <td className="t-td"><StatusBadge status={l.status} label={statusKey(l.status)} /></td>
-                          <td className="t-td max-w-[220px] truncate text-xs text-muted">{l.note ?? "—"}</td>
+                          <td className="t-td max-w-[220px] truncate text-xs text-muted">{l.note ?? "-"}</td>
                         </tr>
                       ))}
                     </tbody>

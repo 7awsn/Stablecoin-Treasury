@@ -1,5 +1,5 @@
 /**
- * Position builder — the backbone the treasury, wallet, liquidity and
+ * Position builder, the backbone the treasury, wallet, liquidity and
  * reconciliation modules all read from.
  *
  * A wallet's balance is never stored; it is derived from the ledger (sum of

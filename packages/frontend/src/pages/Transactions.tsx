@@ -96,7 +96,7 @@ export function Transactions() {
                     </td>
                     <td className="t-td capitalize">{tx.network}</td>
                     <td className="t-td text-xs text-muted">
-                      {(tx.fromLabel ?? "—")} → {(tx.toLabel ?? "—")}
+                      {(tx.fromLabel ?? "-")} → {(tx.toLabel ?? "-")}
                     </td>
                     <td className="t-td"><StatusBadge status={tx.status} /></td>
                     <td className="t-td font-mono text-xs">
@@ -111,7 +111,7 @@ export function Transactions() {
                           {shortHash(tx.hash, 5)} <ExternalLinkIcon />
                         </a>
                       ) : (
-                        <span className="text-faint">—</span>
+                        <span className="text-faint">-</span>
                       )}
                     </td>
                     <td className="t-td"><ProvenanceTag provenance={tx.provenance} /></td>
@@ -168,11 +168,11 @@ function TxDetail({ tx, onClose }: { tx: TransactionDTO; onClose: () => void }) 
     [t("common.amount"), formatMoney(tx.amount, locale)],
     [t("common.network"), <span className="capitalize">{tx.network}</span>],
     [t("common.status"), <StatusBadge status={tx.status} />],
-    [t("transactions.from"), tx.fromLabel ?? "—"],
-    [t("transactions.to"), tx.toLabel ?? "—"],
+    [t("transactions.from"), tx.fromLabel ?? "-"],
+    [t("transactions.to"), tx.toLabel ?? "-"],
     [t("common.date"), formatDate(tx.occurredAt, locale)],
     [t("common.source"), <ProvenanceTag provenance={tx.provenance} showSource />],
-    [t("transactions.hash"), tx.hash ? <span className="font-mono text-xs break-all">{tx.hash}</span> : "—"],
+    [t("transactions.hash"), tx.hash ? <span className="font-mono text-xs break-all">{tx.hash}</span> : "-"],
   ];
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>

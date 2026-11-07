@@ -7,7 +7,7 @@
  *
  * Principle: remove, don't decorate. Clean graphite surfaces, square corners,
  * hairline structure, generous space, confident type hierarchy. Monospace is
- * reserved for NUMBERS and small unit captions only — the rest is a quiet
+ * reserved for NUMBERS and small unit captions only, the rest is a quiet
  * sans. One accent (copper) used sparingly.
  */
 :root {
@@ -101,12 +101,12 @@ body {
     border-radius: 0;
   }
 
-  /* Small tracked caption — the only uppercase element. */
+  /* Small tracked caption, the only uppercase element. */
   .label {
     @apply text-2xs font-medium uppercase tracking-[0.14em] text-faint;
   }
 
-  /* Numbered index — mono, quiet. */
+  /* Numbered index, mono, quiet. */
   .idx {
     @apply font-mono text-2xs tracking-widest text-faint;
   }

@@ -72,7 +72,7 @@ export const dictionaries = {
       byNetwork: "Distribution by network",
       flows: "Inflows vs outflows",
       alerts: "Operational alerts",
-      noAlerts: "No active alerts — the operation is healthy",
+      noAlerts: "No active alerts, the operation is healthy",
       market: "Live stablecoin market",
     },
     treasury: {
@@ -227,7 +227,7 @@ export const dictionaries = {
       byNetwork: "Distribuição por rede",
       flows: "Entradas vs saídas",
       alerts: "Alertas operacionais",
-      noAlerts: "Nenhum alerta ativo — operação saudável",
+      noAlerts: "Nenhum alerta ativo, operação saudável",
       market: "Mercado de stablecoins (ao vivo)",
     },
     treasury: {

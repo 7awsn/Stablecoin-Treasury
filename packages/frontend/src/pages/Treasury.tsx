@@ -58,7 +58,7 @@ export function Treasury() {
                         <td className="t-td text-right tnum">{formatMoney(p.balance, locale)}</td>
                         <td className="t-td text-right tnum text-positive">{formatMoney(p.available, locale)}</td>
                         <td className="t-td text-right tnum text-warning">
-                          {Number(p.inTransit.amount) > 0 ? formatMoney(p.inTransit, locale) : "—"}
+                          {Number(p.inTransit.amount) > 0 ? formatMoney(p.inTransit, locale) : "-"}
                         </td>
                       </tr>
                     ))}

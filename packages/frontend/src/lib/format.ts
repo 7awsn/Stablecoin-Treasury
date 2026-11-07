@@ -50,7 +50,7 @@ export function formatPercent(fraction: number, locale: string, digits = 1): str
 }
 
 export function formatDate(iso: string | null, locale: string, withTime = true): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const d = new Date(iso);
   return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
@@ -59,7 +59,7 @@ export function formatDate(iso: string | null, locale: string, withTime = true):
 }
 
 export function relativeTime(iso: string | null, locale: string): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const diffMs = Date.now() - new Date(iso).getTime();
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
   const mins = Math.round(diffMs / 60000);
@@ -71,7 +71,7 @@ export function relativeTime(iso: string | null, locale: string): string {
 }
 
 export function shortHash(hash: string | null, size = 6): string {
-  if (!hash) return "—";
+  if (!hash) return "-";
   if (hash.length <= size * 2 + 2) return hash;
   return `${hash.slice(0, size + 2)}…${hash.slice(-size)}`;
 }

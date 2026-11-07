@@ -1,11 +1,11 @@
 /**
- * Demo seed — a coherent ~$1.0M stablecoin treasury.
+ * Demo seed, a coherent ~$1.0M stablecoin treasury.
  *
  * The seed does not hand-write balances. It posts the same balanced journal
  * entries the production code would, through the tested domain builders, then
  * derives balances, runs the real reconciliation engine and the real liquidity
  * assessment, and persists the results. If the domain says the books are
- * unbalanced, the seed throws — so the demo data can never drift out of sync
+ * unbalanced, the seed throws, so the demo data can never drift out of sync
  * with the financial rules.
  */
 
@@ -444,7 +444,7 @@ async function main() {
     });
   }
 
-  // 9) Activity log — a narrative of the operation.
+  // 9) Activity log, a narrative of the operation.
   console.log("Writing activity log...");
   const events: { type: string; category: string; description: string; severity: "info" | "warning" | "critical"; when: number }[] = [
     { type: "wallet.created", category: "wallets", description: "6 treasury wallets registered across 5 networks", severity: "info", when: 90 },

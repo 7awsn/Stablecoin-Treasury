@@ -4,7 +4,7 @@
  * Reference rates are resolved from a USD-value model: stablecoin USD values
  * come from live market data (real); fiat FX for BRL/EUR is a fixed simulated
  * rate (we don't integrate a forex feed in this version). The quote therefore
- * carries honest provenance — real when the pair is only USD + stablecoin,
+ * carries honest provenance, real when the pair is only USD + stablecoin,
  * simulated when non-USD fiat is involved. No funds move.
  */
 
